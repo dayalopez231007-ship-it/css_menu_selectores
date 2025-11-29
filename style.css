@@ -1,0 +1,70 @@
+/* reset mínimo */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* 1) hijo directo: estilo al UL que está directamente dentro del NAV */
+nav > ul {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  background: #f3f4f6;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+/* 2) descendencia: todos los enlaces dentro del nav (cualquier nivel) */
+nav a {
+  text-decoration: none;
+  color: #1f2937;
+  padding: 8px 10px;
+  display: inline-block;
+  border-radius: 4px;
+}
+
+/* 3) hijo directo: enlaces que son hijos directos de li del primer nivel
+   (asegura que afecte al enlace principal, no a los del submenu) */
+nav > ul > li > a {
+  font-weight: 700;
+}
+
+/* 4) hermano adyacente: el li que viene justo después de otro li
+   — ejemplo: dar un pequeño borde al segundo y posteriores si están pegados */
+nav > ul > li + li > a {
+  border-left: 2px solid rgba(0,0,0,0.06);
+  padding-left: 12px; /* deja espacio por la línea */
+}
+
+/* 5) hermanos generales: todos los li que vienen después del primero
+   — aquí bajamos un poco la opacidad de sus enlaces como ejemplo */
+nav > ul > li ~ li > a {
+  opacity: 0.95;
+}
+
+/* 6) descendencia para submenu: ocultar por defecto y mostrar al hover del padre */
+nav ul.submenu {
+  display: none;           /* oculto por defecto */
+  position: absolute;
+  background: #ffffff;
+  padding: 6px;
+  margin-top: 6px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+  border-radius: 6px;
+  list-style: none;
+}
+
+/* uso de descendencia: mostrar el submenu cuando el li padre está en hover */
+nav > ul > li:hover > ul.submenu {
+  display: block;
+}
+
+/* 7) enlaces en submenu (descendencia) */
+nav ul.submenu li a {
+  display: block;
+  padding: 6px 10px;
+  color: #0f172a;
+}
+
+/* 8) efecto visual al pasar el cursor (cualquiera de los enlaces) */
+nav a:hover {
+  background: #c157e8;
+  color: #fff;
+}

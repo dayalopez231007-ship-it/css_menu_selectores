@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Menú con selectores combinados</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <nav>
+    <!-- ul es hijo directo de nav -->
+    <ul>
+      <li><a href="#">Inicio</a></li>
+      <li><a href="#">Servicios</a></li>
+
+      <!-- ejemplo de submenú (descendencia) -->
+      <li>
+        <a href="#">Productos</a>
+        <ul class="submenu">
+          <li><a href="#">Producto A</a></li>
+          <li><a href="#">Producto B</a></li>
+        </ul>
+      </li>
+
+      <li><a href="#">Recursos</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+  </nav>
+</body>
+</html>
